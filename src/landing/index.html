@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'">
+  <title>Vocapeek — слова сами приходят, пока вы работаете</title>
+  <meta name="description" content="Маленькая карточка в углу экрана: слово, через пару секунд перевод. 3000 самых частых слов испанского, английского, русского и японского. Бесплатно для Mac, Windows и в браузере.">
+  <meta property="og:title" content="Vocapeek — слова сами приходят, пока вы работаете">
+  <meta property="og:description" content="Карточка со словом в углу экрана, раз в минуту. Испанский, английский, русский, японский.">
+  <meta property="og:image" content="https://cards.mtkv.ru/icon.png">
+  <meta name="theme-color" content="#1f9d55">
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="landing.css">
+  <script src="landing.js" defer></script>
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="/"><img src="icon.png" alt="" width="32" height="32"> Vocapeek</a>
+    <nav>
+      <a href="#how">Как это работает</a>
+      <a href="#download">Установка</a>
+      <a href="#faq">Вопросы</a>
+      <a class="nav-app" href="/app">Войти</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Испанский · Английский · Русский · Японский</p>
+        <h1>Слова сами приходят, пока&nbsp;вы&nbsp;работаете</h1>
+        <p class="lead">Раз в минуту в углу экрана всплывает карточка: слово, а через три секунды — перевод. Никаких уроков и упражнений. Знаете слово — ставите галочку, и на его место встаёт следующее.</p>
+        <div class="cta">
+          <a class="btn primary big" id="heroDownload" href="#download">Скачать бесплатно</a>
+          <a class="btn ghost big" href="/app">Открыть в браузере</a>
+        </div>
+        <p class="hint" id="heroHint">Для Mac и Windows. Установка — пара минут, ниже всё по шагам.</p>
+      </div>
+
+      <div class="stage" aria-hidden="true">
+        <div class="screen">
+          <div class="menubar"><span class="apple"></span><b>Почта</b><span>Файл</span><span>Правка</span><span class="spacer"></span><span class="clock" id="clock">10:24</span></div>
+          <div class="window">
+            <div class="window-bar"><i></i><i></i><i></i></div>
+            <div class="lines"><span style="width:62%"></span><span style="width:88%"></span><span style="width:74%"></span><span style="width:91%"></span><span style="width:45%"></span><span style="width:80%"></span></div>
+          </div>
+          <div class="demo-card" id="demoCard">
+            <div class="dc-top"><span class="dc-word" id="dcWord">la casa</span><button class="dc-say" id="dcSay" tabindex="-1" title="Послушать"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button></div>
+            <div class="dc-bottom"><span class="dc-tr" id="dcTr">дом</span></div>
+            <div class="dc-tick"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+            <div class="dc-progress" id="dcProgress"></div>
+          </div>
+        </div>
+        <p class="stage-caption" id="dcCaption">Испанский → русский</p>
+      </div>
+    </section>
+
+    <section id="how" class="section">
+      <h2>Как это работает</h2>
+      <div class="steps3">
+        <article>
+          <div class="num">1</div>
+          <h3>Карточка всплывает</h3>
+          <p>Раз в минуту в углу экрана появляется слово. Не мешает: не забирает курсор, не прерывает печать. Можно нажать на динамик и послушать.</p>
+        </article>
+        <article>
+          <div class="num">2</div>
+          <h3>Через три секунды — перевод</h3>
+          <p>Успели вспомнить сами — отлично. Нет — перевод подскажет. Навели мышку — карточка подождёт.</p>
+        </article>
+        <article>
+          <div class="num">3</div>
+          <h3>Знаете — галочка</h3>
+          <p>Слово уходит в «выученные», на его место встаёт следующее по частоте. Шесть слов крутятся по кругу, пока не запомнятся.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section split">
+      <div>
+        <h2>Сначала — самые нужные слова</h2>
+        <p class="muted-p">Слова идут по частоте: сначала те, что встречаются в речи чаще всего. Списки собраны по субтитрам фильмов и сериалов, для русского — по Национальному корпусу.</p>
+        <div class="levels">
+          <div class="level"><b>850</b><span>слов</span><em>Уровень 1</em><p>около половины любого текста</p></div>
+          <div class="level"><b>1500</b><span>слов</span><em>Уровень 2</em><p>около трёх четвертей</p></div>
+          <div class="level"><b>3000</b><span>слов</span><em>Уровень 3</em><p>почти всё повседневное</p></div>
+        </div>
+      </div>
+      <div>
+        <h2>Четыре языка в любую сторону</h2>
+        <p class="muted-p">Учите любой из них, перевод — на любой другой. Двенадцать сочетаний.</p>
+        <ul class="langs">
+          <li><span class="flag">ES</span><div><b>Испанский</b><p>с артиклями и всеми формами глаголов</p></div></li>
+          <li><span class="flag">EN</span><div><b>Английский</b><p>разговорный, из фильмов и сериалов</p></div></li>
+          <li><span class="flag">RU</span><div><b>Русский</b><p>для тех, кто учит русский</p></div></li>
+          <li><span class="flag">JA</span><div><b>Японский</b><p>с чтением каной: 猫（ねこ）</p></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="download" class="section download">
+      <h2>Скачать и установить</h2>
+      <p class="muted-p center">Выберите свой компьютер. Если не знаете какой — откройте эту страницу на нём, мы подскажем.</p>
+
+      <div class="tabs" role="tablist">
+        <button role="tab" data-tab="mac" id="tab-mac">Mac</button>
+        <button role="tab" data-tab="win" id="tab-win">Windows</button>
+        <button role="tab" data-tab="web" id="tab-web">Телефон и браузер</button>
+      </div>
+
+      <div class="panel" data-panel="mac" id="panel-mac">
+        <div class="chip-pick">
+          <p class="q"><b>Какой у вас процессор?</b> Нажмите на яблоко в левом верхнем углу экрана → «Об этом Mac». Смотрите строчку «Чип» или «Процессор».</p>
+          <div class="pick">
+            <a class="btn primary" href="/download/mac-arm64" data-dl="mac-arm64">
+              <span class="pick-title">Скачать для Apple M1, M2, M3, M4…</span>
+              <span class="pick-sub">если написано «Чип: Apple M…» — почти все Mac с 2021 года</span>
+            </a>
+            <a class="btn outline" href="/download/mac-x64" data-dl="mac-x64">
+              <span class="pick-title">Скачать для Intel</span>
+              <span class="pick-sub">если написано «Процессор: … Intel …»</span>
+            </a>
+          </div>
+        </div>
+
+        <ol class="howto">
+          <li>
+            <h4>Откройте скачанный файл</h4>
+            <p>Он в папке «Загрузки» и называется <code>Vocapeek-…-mac-….dmg</code>. Дважды щёлкните по нему.</p>
+          </li>
+          <li>
+            <h4>Перетащите значок в «Программы»</h4>
+            <p>Откроется окошко со значком Vocapeek и папкой «Программы». Перетащите зелёный значок на папку. Это важно: только оттуда программа сможет сама обновляться.</p>
+            <div class="mock mock-dmg"><div class="dmg-icon"><img src="icon.png" alt="" width="64" height="64"><span>Vocapeek</span></div><div class="dmg-arrow">→</div><div class="dmg-icon"><span class="folder"></span><span>Программы</span></div></div>
+          </li>
+          <li>
+            <h4>Запустите — и нажмите «Готово»</h4>
+            <p>Откройте Vocapeek из «Программ» или Launchpad. Mac скажет, что не может проверить программу: она бесплатная, и мы пока не платим Apple за подпись. Нажмите <span class="key">Готово</span> — не «Переместить в Корзину».</p>
+            <div class="mock mock-alert"><img src="icon.png" alt="" width="44" height="44"><p><b>Apple не удалось проверить «Vocapeek»…</b></p><div class="mock-buttons"><span class="mbtn ok">Готово</span><span class="mbtn">Переместить в Корзину</span></div></div>
+          </li>
+          <li>
+            <h4>Разрешите в настройках</h4>
+            <p>Яблоко в левом верхнем углу → <span class="key">Системные настройки</span> → <span class="key">Конфиденциальность и безопасность</span>. Прокрутите вниз до строчки про Vocapeek и нажмите <span class="key">Все равно открыть</span>. Mac попросит пароль — тот же, которым вы входите в компьютер. Потом ещё раз <span class="key">Открыть</span>.</p>
+            <div class="mock mock-settings"><p class="ms-title">Безопасность</p><div class="ms-row"><span>«Vocapeek» заблокирована для защиты Mac.</span><span class="mbtn ok">Все равно открыть</span></div></div>
+          </li>
+          <li>
+            <h4>Готово!</h4>
+            <p>Программа спросит, какой язык вы учите, на какой переводить и с какого уровня начать. Потом живёт в строке меню вверху справа — значок карточки. Через него можно поставить паузу, посмотреть слова и поменять настройки.</p>
+          </li>
+        </ol>
+        <details class="fallback">
+          <summary>Не нашли кнопку «Все равно открыть» или Mac пишет «файл повреждён»?</summary>
+          <p>Откройте программу «Терминал» (Launchpad → Другие → Терминал), вставьте эту строчку и нажмите Enter:</p>
+          <pre><code id="xattrCmd">xattr -dr com.apple.quarantine /Applications/Vocapeek.app</code></pre>
+          <button class="btn small" id="copyXattr">Скопировать</button>
+          <p>После этого Vocapeek откроется как обычно. Нужно только один раз.</p>
+        </details>
+      </div>
+
+      <div class="panel" data-panel="win" id="panel-win" hidden>
+        <div class="chip-pick">
+          <div class="pick single">
+            <a class="btn primary" href="/download/windows" data-dl="windows">
+              <span class="pick-title">Скачать для Windows</span>
+              <span class="pick-sub">Windows 10 и 11, файл .exe</span>
+            </a>
+          </div>
+        </div>
+        <ol class="howto">
+          <li>
+            <h4>Если браузер сомневается — «Сохранить»</h4>
+            <p>Edge иногда пишет, что файл «нечасто скачивают». Нажмите на три точки <span class="key">…</span> рядом с файлом → <span class="key">Сохранить</span> → <span class="key">Всё равно сохранить</span>.</p>
+          </li>
+          <li>
+            <h4>Откройте скачанный файл</h4>
+            <p>Он в папке «Загрузки» и называется <code>Vocapeek-…-win-x64.exe</code>. Дважды щёлкните по нему.</p>
+          </li>
+          <li>
+            <h4>Синее окно: «Подробнее» → «Выполнить в любом случае»</h4>
+            <p>Windows предупредит о неизвестном издателе: программа бесплатная, и подписи у нас пока нет. Нажмите на ссылку <span class="key">Подробнее</span>, затем на кнопку <span class="key">Выполнить в любом случае</span>.</p>
+            <div class="mock mock-smartscreen"><p class="ss-title">Система Windows защитила ваш компьютер</p><p class="ss-text">Фильтр SmartScreen предотвратил запуск неопознанного приложения…</p><p class="ss-link">Подробнее</p><div class="ss-buttons"><span class="mbtn ss ok">Выполнить в любом случае</span><span class="mbtn ss">Не выполнять</span></div></div>
+          </li>
+          <li>
+            <h4>Установка пройдёт сама</h4>
+            <p>Пароль администратора не нужен. Через несколько секунд Vocapeek запустится и спросит, какой язык вы учите.</p>
+          </li>
+          <li>
+            <h4>Готово!</h4>
+            <p>Значок карточки — в правом нижнем углу, у часов. Не видно? Нажмите на стрелочку <span class="key">^</span> рядом с часами. Через значок — пауза, список слов и настройки. Карточки будут появляться внизу справа.</p>
+          </li>
+        </ol>
+      </div>
+
+      <div class="panel" data-panel="web" id="panel-web" hidden>
+        <div class="web-box">
+          <div>
+            <h3>Ничего устанавливать не нужно</h3>
+            <p>Веб-версия работает в любом браузере — на телефоне, планшете, чужом компьютере. Карточка появляется внизу страницы, пока вкладка открыта. Без интернета тоже работает, а прогресс сохраняется, когда сеть вернётся.</p>
+            <p>Нужно зарегистрироваться: email и пароль. Пароль запишите — восстановить его мы не сможем.</p>
+            <a class="btn primary big" href="/app">Открыть Vocapeek</a>
+          </div>
+          <ol class="howto compact">
+            <li><h4>Откройте и зарегистрируйтесь</h4><p>Email и пароль от 8 символов. Письма мы не шлём.</p></li>
+            <li><h4>Выберите язык и уровень</h4><p>Что учите, на какой переводить, с какого уровня начать.</p></li>
+            <li><h4>На телефоне — на экран «Домой»</h4><p>iPhone: Safari → «Поделиться» → «На экран „Домой“». Android: Chrome → ⋮ → «Добавить на главный экран».</p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section faq">
+      <h2>Вопросы</h2>
+      <details><summary>Это бесплатно?</summary><p>Да. Ни подписок, ни рекламы.</p></details>
+      <details><summary>Почему компьютер предупреждает, что программа «неизвестная»?</summary><p>Чтобы предупреждения не было, разработчик платит Apple и Microsoft за цифровую подпись. Мы пока этого не сделали. Предупреждение появляется один раз, при первом запуске, — дальше программа открывается как обычно. Исходный код открыт на <a href="https://github.com/matacoder/vocapeek">GitHub</a>.</p></details>
+      <details><summary>Нужно ли что-то обновлять?</summary><p>Нет, программа обновляется сама: проверяет новую версию раз в несколько часов и тихо ставит её, когда карточка скрыта. Прогресс сохраняется. На Mac для этого она должна лежать в «Программах».</p></details>
+      <details><summary>Карточка будет мешать работать?</summary><p>Не должна: она не забирает курсор и не прерывает печать, а над полноэкранными окнами (фильм, презентация) на Mac не появляется. Можно поставить паузу или реже показывать карточки — в настройках меняется всё: сколько секунд видно слово, перевод и сколько ждать до следующей карточки.</p></details>
+      <details><summary>Как убрать слово, которое я и так знаю?</summary><p>Нажмите галочку справа на карточке. Слово уйдёт в выученные, а если передумаете — его можно вернуть в списке слов.</p></details>
+      <details><summary>Прогресс в программе и в браузере общий?</summary><p>Пока нет: веб-версия синхронизируется между браузерами, а программа для компьютера хранит прогресс у себя. Общий прогресс — следующее, что мы сделаем.</p></details>
+      <details><summary>Слова озвучиваются?</summary><p>Да, кнопка с динамиком читает слово голосом вашего компьютера или телефона. Если голоса для языка нет, его можно добавить в настройках системы (раздел «Универсальный доступ» → «Устный контент» на Mac, «Время и язык» → «Речь» на Windows).</p></details>
+    </section>
+
+    <section class="section final">
+      <img src="icon.png" alt="" width="88" height="88">
+      <h2>Шесть слов в день — почти незаметно</h2>
+      <p class="muted-p center">А через месяц — сотни слов, которые вы просто видели краем глаза.</p>
+      <div class="cta center">
+        <a class="btn primary big" href="#download" id="finalDownload">Скачать бесплатно</a>
+        <a class="btn ghost big" href="/app">Открыть в браузере</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Vocapeek · <a href="https://github.com/matacoder/vocapeek">Исходный код</a> · <a href="https://github.com/matacoder/vocapeek/releases/latest">Все версии</a></span>
+    <span class="muted-s">Переводы сделаны с помощью ИИ и могут содержать неточности.</span>
+  </footer>
+</body>
+</html>

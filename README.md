@@ -40,7 +40,7 @@ Plan and decisions: [features/plan.md](features/plan.md).
 ## Status
 
 - Desktop (Tauri, macOS and Windows): MVP. Linux builds aren't published yet.
-- Web (cards.mtkv.ru): email sign-in, offline work, sync between browsers. The desktop app doesn't sync yet.
+- Web (cards.mtkv.ru): a landing page with downloads and install steps at `/`, the app at `/app` with email sign-in, offline work, sync between browsers. The desktop app doesn't sync yet.
 - Mobile widgets: planned.
 
 ## Run
@@ -80,7 +80,9 @@ Push a `v*` tag: `.github/workflows/release.yml` builds macOS (arm64, x64) and W
 
 ## Web
 
-The same card and settings pages run in frames inside a page with sign-in (`src/web`). State lives in `localStorage` and is merged with the server per word, the latest change winning, so the app works offline. A service worker keeps the last copy of the files. There's no password recovery: accounts have no mail behind them.
+The landing page (`src/landing`) is served at `/`: it detects the visitor's system, explains installation step by step, and sends signed-in visitors to `/app`. `/download/mac-arm64`, `/download/mac-x64` and `/download/windows` redirect to the matching file of the latest GitHub release (`server/download.js`), so links survive new versions.
+
+The app at `/app` runs the same card and settings pages in frames inside a page with sign-in (`src/web`). State lives in `localStorage` and is merged with the server per word, the latest change winning, so the app works offline. A service worker keeps the last copy of the files. There's no password recovery: accounts have no mail behind them.
 
 Run locally: `POSTGRES_PASSWORD=<any> docker compose up --build` needs the external `dokploy-network` (`docker network create dokploy-network`), and a published port added through an override file.
 
@@ -97,8 +99,9 @@ Deploy on Dokploy:
 ```
 src/core/deck.js       pure deck logic (shared with the future web app)
 src/renderer/          card and settings UI; desktop.js connects them to the native shell
-src/web/                sign-in, sync and the card cycle in the browser
-server/                Express API, migrations, entrypoint
+src/landing/           landing page at /
+src/web/               sign-in, sync and the card cycle in the browser (app.html, served at /app)
+server/                Express API, download redirects, migrations, entrypoint
 src-tauri/             native shell: windows, tray, timer, state file, updates
 data/dicts/<lang>.json frequency dictionaries: {rank, lemma, word, pos, tr:{<lang>: ...}}
 data/sources/<lang>/   frequency sources + SOURCE.md (origin, license, method)

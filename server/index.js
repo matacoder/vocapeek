@@ -3,6 +3,7 @@ const express = require('express');
 const path = require('path');
 const { authRoutes, requireUser } = require('./auth');
 const { createPool } = require('./db');
+const { downloadRoutes } = require('./download');
 
 const PORT = Number(process.env.PORT || 3000);
 const STATIC_DIR = process.env.STATIC_DIR || path.join(__dirname, '..', 'web-dist');
@@ -45,10 +46,11 @@ function createApp(pool) {
     await pool.query('SELECT 1');
     res.json({ ok: true });
   });
+  downloadRoutes(app);
   authRoutes(app, pool);
   stateRoutes(app, pool);
   app.use('/api', (req, res) => res.status(404).json({ error: 'Not found' }));
-  app.use(express.static(STATIC_DIR, { setHeaders: (res) => res.setHeader('Cache-Control', 'no-cache') }));
+  app.use(express.static(STATIC_DIR, { extensions: ['html'], setHeaders: (res) => res.setHeader('Cache-Control', 'no-cache') }));
   app.use((err, req, res, next) => {
     if (res.headersSent) return next(err);
     if (err.status >= 400 && err.status < 500) return res.status(err.status).json({ error: 'Bad request' });
